@@ -37,14 +37,16 @@ jobs:
         if: steps.npm-cache.outputs.cache-hit != 'true'
         run: npm install
 
-      - name: Scrape user agents
-        run: npm run start
-
       - name: Checkout gh-pages branch
         uses: actions/checkout@v3
         with:
           ref: gh-pages
           path: gh-pages
+
+      - name: Scrape user agents
+        run: npm run start
+        env:
+          PREVIOUS_UA_FILE: gh-pages/user-agents.json
 
       - name: Move build files to repo folder
         run: rsync -a --delete --exclude .git --exclude .nojekyll --exclude index.html build/ gh-pages/
