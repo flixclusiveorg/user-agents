@@ -12,7 +12,7 @@ const mobileRegex = new RegExp('^Mozilla\\/5\\.0 \\((iPhone|iPad|Android|Linux; 
 const desktopUserAgents = [];
 const mobileUserAgents = [];
 
-$('.ua-textarea').map((_index, el) => {
+$('td > textarea').map((_index, el) => {
     const userAgent = $(el).text().trim();
     if (!userAgent.startsWith('Mozilla/5.0 (')) {
         return;
